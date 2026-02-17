@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build:wasm": "pnpm -w run build:wasm",
-    "build": "pnpm run build:wasm && tsc -b && vite build",
+    "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
