@@ -1,6 +1,6 @@
 {
   "framework": null,
   "buildCommand": "pnpm run build",
-  "outputDirectory": "apps/editor/dist",
+  "outputDirectory": "dist",
   "installCommand": "pnpm install"
 }
