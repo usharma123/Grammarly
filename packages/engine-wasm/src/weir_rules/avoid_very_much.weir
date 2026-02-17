@@ -1,0 +1,8 @@
+expr main (very much)
+
+let message "Consider a more precise modifier like `greatly` or `significantly`."
+let description "Flags `very much` as a vague intensifier and suggests stronger alternatives."
+let kind "Style"
+let becomes ["greatly", "significantly"]
+
+test "I very much appreciate it." "I greatly appreciate it."

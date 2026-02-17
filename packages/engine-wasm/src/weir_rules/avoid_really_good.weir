@@ -1,0 +1,8 @@
+expr main (really good)
+
+let message "Consider a more precise word like `excellent` or `outstanding`."
+let description "Flags `really good` as a vague phrase and suggests stronger alternatives."
+let kind "Style"
+let becomes ["excellent", "outstanding"]
+
+test "She did a really good job." "She did a excellent job."

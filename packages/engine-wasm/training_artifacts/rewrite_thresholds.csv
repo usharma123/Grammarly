@@ -1,0 +1,9 @@
+rule_id,best_threshold,best_f1,val_count
+BestPracticeModalHave,0.2200,1.0000,10
+ConciseAtThisPoint,0.2200,1.0000,6
+ConciseInOrderToTo,0.2200,1.0000,6
+ConciseRemoveIntensifier,0.2000,1.0000,7
+ConciseSeveral,0.2000,1.0000,2
+FormalityGonna,0.2200,1.0000,1
+FormalityWanna,0.2200,1.0000,1
+GrammarEachHas,0.2200,1.0000,2

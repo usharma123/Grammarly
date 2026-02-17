@@ -1,0 +1,8 @@
+expr main (due to the fact that)
+
+let message "Simplify `due to the fact that` to `because`."
+let description "Replaces the verbose phrase `due to the fact that` with the simpler `because`."
+let kind "Redundancy"
+let becomes "because"
+
+test "Due to the fact that it rained, we stayed in." "Because it rained, we stayed in."

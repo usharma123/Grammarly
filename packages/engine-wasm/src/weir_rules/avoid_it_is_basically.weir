@@ -1,0 +1,8 @@
+expr main (it is basically)
+
+let message "Remove filler phrase `it is basically` — consider stating the point directly."
+let description "Flags `it is basically` as filler and suggests removing it for conciseness."
+let kind "Style"
+let becomes "it is"
+
+test "It is basically a simple problem." "It is a simple problem."

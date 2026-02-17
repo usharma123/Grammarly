@@ -1,0 +1,8 @@
+expr main (in order to)
+
+let message "Simplify `in order to` to just `to`."
+let description "Removes the redundant phrase `in order to` in favor of the simpler `to`."
+let kind "Redundancy"
+let becomes "to"
+
+test "In order to succeed, work hard." "To succeed, work hard."

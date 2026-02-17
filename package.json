@@ -1,0 +1,11 @@
+{
+  "name": "grammarly-desktop",
+  "private": true,
+  "scripts": {
+    "build:wasm": "cd packages/engine-wasm && wasm-pack build --release --target web --out-dir pkg",
+    "build:wasm:dev": "cd packages/engine-wasm && wasm-pack build --dev --target web --out-dir pkg",
+    "dev": "pnpm run --filter @grammarly/editor dev",
+    "build": "pnpm run build:wasm && pnpm run --filter @grammarly/editor build",
+    "preview": "pnpm run --filter @grammarly/editor preview"
+  }
+}

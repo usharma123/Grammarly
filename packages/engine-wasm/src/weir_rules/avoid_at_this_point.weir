@@ -1,0 +1,8 @@
+expr main (at this point in time)
+
+let message "Simplify `at this point in time` to `now` or `currently`."
+let description "Replaces the wordy phrase `at this point in time` with a concise alternative."
+let kind "Redundancy"
+let becomes ["now", "currently"]
+
+test "At this point in time, we have no updates." "Now, we have no updates."
