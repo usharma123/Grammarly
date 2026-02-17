@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "pnpm run build",
+  "buildCommand": "pnpm run build:web",
   "outputDirectory": "dist",
   "installCommand": "pnpm install"
 }

@@ -4,8 +4,15 @@
   "scripts": {
     "build:wasm": "cd packages/engine-wasm && wasm-pack build --release --target web --out-dir pkg",
     "build:wasm:dev": "cd packages/engine-wasm && wasm-pack build --dev --target web --out-dir pkg",
-    "dev": "pnpm run --filter @grammarly/editor dev",
-    "build": "pnpm run --filter @grammarly/editor build && cp -r apps/editor/dist dist",
-    "preview": "pnpm run --filter @grammarly/editor preview"
+    "dev": "pnpm run dev:web",
+    "build": "pnpm run build:web",
+    "preview": "pnpm run preview:web",
+    "dev:web": "pnpm run --filter @grammarly/editor dev",
+    "build:web": "pnpm run --filter @grammarly/editor build && rm -rf dist && mkdir -p dist && cp -R apps/editor/dist/. dist/",
+    "preview:web": "pnpm run --filter @grammarly/editor preview",
+    "dev:extension": "pnpm run --filter @grammarly/extension dev",
+    "build:extension": "pnpm run --filter @grammarly/extension build",
+    "preview:extension": "pnpm run --filter @grammarly/extension preview",
+    "package:extension": "pnpm run build:extension && cd apps/extension/dist && zip -r ../extension.zip ."
   }
 }

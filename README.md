@@ -48,9 +48,15 @@ Run these from the **project root**:
 | `pnpm install` | Install all JS dependencies across the workspace |
 | `pnpm run build:wasm` | Build the Rust engine to WASM (release mode, optimized) |
 | `pnpm run build:wasm:dev` | Build the Rust engine to WASM (dev mode, fast, larger binary) |
-| `pnpm run dev` | Start the Vite dev server with HMR |
-| `pnpm run build` | Full production build (WASM + Vite) |
-| `pnpm run preview` | Preview the production build locally |
+| `pnpm run dev` | Alias for `pnpm run dev:web` |
+| `pnpm run build` | Alias for `pnpm run build:web` |
+| `pnpm run preview` | Alias for `pnpm run preview:web` |
+| `pnpm run dev:web` | Start the website editor (`apps/editor`) in dev mode |
+| `pnpm run build:web` | Build only the website editor (`apps/editor`) and copy output to root `dist/` |
+| `pnpm run preview:web` | Preview only the website editor (`apps/editor`) build |
+| `pnpm run dev:extension` | Build the Chrome extension workspace (`apps/extension`) in watch mode |
+| `pnpm run build:extension` | Build only the extension workspace to `apps/extension/dist/` |
+| `pnpm run package:extension` | Zip `apps/extension/dist/` into `apps/extension/extension.zip` |
 
 ### Manual WASM Build
 
@@ -72,6 +78,13 @@ wasm-pack build --release --target web --out-dir pkg
 cd apps/editor
 npx tsc --noEmit
 ```
+
+### Website vs Extension Isolation
+
+- Website source: `apps/editor/`
+- Extension source: `apps/extension/`
+- Shared engine: `packages/engine-wasm/`
+- Vercel build command uses `pnpm run build:web` and ignores `apps/extension/**`
 
 ---
 
@@ -117,7 +130,7 @@ Grammarly/
 ├── pnpm-workspace.yaml                 # workspace: apps/*, packages/*
 ├── .npmrc                              # build-allow config
 │
-├── apps/editor/                        # Frontend application
+├── apps/editor/                        # Deployed website application
 │   ├── package.json                    # React 18, TipTap 2.x, Vite 6
 │   ├── vite.config.ts                  # React plugin, ES workers
 │   ├── tsconfig.json                   # Strict TypeScript
@@ -132,6 +145,16 @@ Grammarly/
 │       └── tiptap/
 │           ├── LintExtension.ts        # ProseMirror plugin (debounce, decorations, offset mapping)
 │           └── useLints.ts             # React hook: lint list + applySuggestion()
+│
+├── apps/extension/                     # Chrome extension workspace (isolated from website deploy)
+│   ├── package.json                    # Extension build scripts
+│   ├── vite.config.ts                  # Multi-entry build (popup/content/background)
+│   ├── popup.html                      # Extension popup shell
+│   ├── public/manifest.json            # Manifest V3
+│   └── src/
+│       ├── content.ts                  # Content script entry
+│       ├── background.ts               # Service worker entry
+│       └── popup.ts                    # Popup script
 │
 └── packages/engine-wasm/               # Rust → WASM lint engine
     ├── Cargo.toml                      # harper-core, wasm-bindgen, serde
@@ -184,11 +207,16 @@ pnpm may warn about ignored build scripts for esbuild. This is cosmetic — Vite
 ## Production Build
 
 ```bash
-# Full build: WASM (release) + Vite (production)
-pnpm run build
+# Website build only (deployed path)
+pnpm run build:web
 
-# Preview the built app
-pnpm run preview
+# Preview the website build
+pnpm run preview:web
+
+# Build Chrome extension separately
+pnpm run build:extension
 ```
 
-Output goes to `apps/editor/dist/`. The WASM binary is ~9.7MB (6.4MB gzipped).
+Website output goes to root `dist/` (copied from `apps/editor/dist/`).
+Extension output goes to `apps/extension/dist/`.
+The WASM binary is ~9.7MB (6.4MB gzipped).

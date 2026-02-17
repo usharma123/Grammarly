@@ -1,0 +1,42 @@
+name: Extension Package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/extension/**"
+      - "packages/engine-wasm/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+
+jobs:
+  build-extension:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build wasm engine
+        run: pnpm run build:wasm
+
+      - name: Build extension
+        run: pnpm run build:extension
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: grammarly-extension-dist
+          path: apps/extension/dist

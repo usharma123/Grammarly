@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grammarly Extension</title>
+    <style>
+      :root {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 12px;
+        width: 280px;
+        color: #111827;
+      }
+
+      h1 {
+        font-size: 14px;
+        margin: 0 0 10px;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 0;
+      }
+
+      .hint {
+        font-size: 12px;
+        color: #4b5563;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Grammarly Extension</h1>
+    <div class="row">
+      <label for="global-enabled">Enable extension</label>
+      <input id="global-enabled" type="checkbox" />
+    </div>
+    <p class="hint">Website app and extension are isolated in separate directories.</p>
+    <script type="module" src="/src/popup.ts"></script>
+  </body>
+</html>
